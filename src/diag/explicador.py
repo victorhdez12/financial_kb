@@ -28,6 +28,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.claude_token import con_token
 from src.diag import contexto as C
 from src.diag import disparadores as D
 from src.diag import noticias as N
@@ -134,7 +135,8 @@ def lanzar(texto: str, paquete_dir: Path, nota: Path, plazo: int = PLAZO_S) -> d
     t0 = time.monotonic()
     try:
         r = subprocess.run(argumentos(paquete_dir, nota), input=texto, capture_output=True, text=True,
-                           cwd=str(paquete_dir), timeout=plazo)
+                           cwd=str(paquete_dir), timeout=plazo,
+                           env=con_token(dict(os.environ)))   # token de larga duración (config/claude.env), si existe
         out = {"rc": r.returncode, "segundos": round(time.monotonic() - t0, 1), "stderr": r.stderr[-500:]}
         try:
             j = json.loads(r.stdout)

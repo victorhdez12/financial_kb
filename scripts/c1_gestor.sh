@@ -24,8 +24,15 @@ if [ "${1:-}" = explicar ]; then
   DIR="${2:?falta DIR}"
   [ -f "$DIR/prompt.txt" ] && [ -f "$MANDATO" ] || { echo "falta $DIR/prompt.txt o el mandato" >&2; exit 2; }
   cd "$DIR" || exit 2
+  # Token de larga duración (`claude setup-token`; src/claude_token.py): el login del Mac caduca. Sin fichero: nada.
+  TOK=()
+  CENV="${FIN_CLAUDE_ENV:-$HOME/financial_archive/config/claude.env}"
+  if [ -r "$CENV" ]; then
+    T="$(sed -n 's/^[[:space:]]*\(export[[:space:]]\{1,\}\)\{0,1\}CLAUDE_CODE_OAUTH_TOKEN=//p' "$CENV" | head -1 | tr -d "\"' \r")"
+    [ -n "$T" ] && TOK=(CLAUDE_CODE_OAUTH_TOKEN="$T")
+  fi
   exec /usr/bin/env -i HOME="$HOME" USER="${USER:-}" LOGNAME="${LOGNAME:-${USER:-}}" LANG="${LANG:-es_ES.UTF-8}" \
-    TMPDIR="${TMPDIR:-/tmp}" PATH="/usr/bin:/bin:/usr/sbin:/sbin" \
+    TMPDIR="${TMPDIR:-/tmp}" PATH="/usr/bin:/bin:/usr/sbin:/sbin" ${TOK[@]+"${TOK[@]}"} \
     "$CLAUDE" -p --model "$MODELO" --output-format json --no-session-persistence \
       --restricted --tools "" --strict-mcp-config \
       --disallowedTools Bash Read Write Edit Glob Grep WebFetch WebSearch NotebookEdit Agent \

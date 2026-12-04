@@ -34,6 +34,8 @@ import subprocess
 import time
 from pathlib import Path
 
+from src.claude_token import con_token
+
 REPO = Path(__file__).resolve().parents[2]
 PLAZO_S = 900
 CONOCIMIENTO = REPO / "config" / "gestor_conocimiento_v1.md"
@@ -152,6 +154,7 @@ def entorno() -> dict:
     e = {"HOME": os.path.expanduser("~"), "USER": os.environ.get("USER", ""),
          "LOGNAME": os.environ.get("LOGNAME", os.environ.get("USER", "")), "LANG": os.environ.get("LANG", "es_ES.UTF-8"),
          "TMPDIR": os.environ.get("TMPDIR", "/tmp"), "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"}
+    e = con_token(e)   # token de larga duración (config/claude.env), si existe: el login del Mac caduca
     return {k: v for k, v in e.items() if not k.startswith(("ALPACA", "APCA"))}
 
 
