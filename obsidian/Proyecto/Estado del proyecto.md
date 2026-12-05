@@ -36,7 +36,9 @@ fase_real: Fase 3 (modelos); fase de datos cerrada el 14-oct
 
 **Agentes de la fase:** Constructor · Investigador de relaciones · **Validador independiente** · **Reportero** (ver [[Proyecto/Agentes]]). Informe: [[Reports/Fase 3/Informe de resultados]].
 
-**▶ Retomar (4-dic):** gestores operando de nuevo (4-dic: C1 vende 50 URTH, M1 quieto, A1 compra 9 acciones). **Pendiente usuario: `claude setup-token` → `~/financial_archive/config/claude.env`** (si no, el login vuelve a caducar y no deciden). Ver Bitácora 4-dic.
+**▶ Retomar (5-dic):** token de larga duración creado (`~/financial_archive/config/claude.env`, chmod 600) y verificado (`claude -p` responde solo con el token, sin login). Siguiente: lun 7-dic segunda tanda de A1 (Mac encendido 15:45-16:15); revisar registros E1/E1b y B1/B1′ con cierre 30-nov. Pendientes usuario: plist D1, versión `*-paquete-2`.
+
+**(anterior)** **▶ Retomar (4-dic):** gestores operando de nuevo (4-dic: C1 vende 50 URTH, M1 quieto, A1 compra 9 acciones). **Pendiente usuario: `claude setup-token` → `~/financial_archive/config/claude.env`** (si no, el login vuelve a caducar y no deciden). Ver Bitácora 4-dic.
 
 **(anterior)** **▶ Retomar (26-nov):** ciclos C1/M1/A1 ya se recuperan solos si el Mac estaba apagado/dormido o sin red (arranque horario → `scripts/recupera_gestores.sh`; ver Bitácora 26-nov). 25-nov perdido en las 3 carteras. Pendientes: plist D1 (usuario); hechos hoy descarga SEC y aviso «simulada». Validador de hoy fusionado (`96d9934`: sin reenvío de órdenes). Hitos preparados y ensayados (Bitácora 26-nov, 6): 1-dic Verificación (Mac encendido antes de las 13:00), 3-dic E1/E1b/K1/B1/B1′ con cierre 30-nov (Mac antes de las 10:00).
 
