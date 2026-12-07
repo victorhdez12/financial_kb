@@ -18,6 +18,8 @@ cd "$REPO" || exit 1
 # no pisar la actualización diaria (reconstruye el warehouse): espera a que acabe
 for ((i = 0; i < ${FIN_ESPERA_LOCK_MIN:-30} * 2; i++)); do [ -d "$LOGDIR/.actualizar.lock" ] || break; sleep 30; done
 
+# ¿Salieron bien las operaciones? Evaluación de las órdenes ejecutadas (entra en el paquete del supervisor)
+.venv/bin/python -m src.paper.evaluador --registrar >> "$LOG" 2>&1 || echo "$(date) evaluador con error (sigo)" >> "$LOG"
 .venv/bin/python -m src.paper.supervisor --registrar >> "$LOG" 2>&1
 RC=$?
 if [ $RC -ne 0 ] && [ -f "$NOTA" ]; then

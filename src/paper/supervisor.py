@@ -321,6 +321,19 @@ def hash_paquete(p: dict) -> str:
                                      separators=(",", ":")).encode()).hexdigest()
 
 
+def evaluacion() -> dict:
+    """Resultado de las órdenes ejecutadas frente a no hacerlas (src/paper/evaluador.py; lo corre scripts/supervisor.sh)."""
+    from src.paper import evaluador as EV
+    try:
+        d = json.loads(EV.SALIDA.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        return {"error": f"sin evaluación: {e}"[:200]}
+    return {"fecha": d.get("fecha"), "nota": "aporte = signo × cantidad × (cierre − precio de ejecución); "
+            "frente_spy descuenta el SPY; sin intereses ni comisiones", "resumen": d.get("resumen"),
+            "ordenes": [{k: x.get(k) for k in ("gestor", "decision", "simbolo", "lado", "qty", "precio", "h1", "h5",
+                                                 "h20", "hoy", "sin_precios")} for x in d.get("ordenes", [])][-60:]}
+
+
 def recoger(hoy: dt.date, *, cuentas: dict | None = None, ensayo: bool = True) -> dict:
     regs = {k: _jsonl(REGISTROS[k]) for k in CARTERAS}
     try:
@@ -339,6 +352,7 @@ def recoger(hoy: dt.date, *, cuentas: dict | None = None, ensayo: bool = True) -
          "diarios": {k: diarios(k, hoy) for k in ("C1", "M1", "A1")},
          "informes_anteriores": diarios("Supervisor", hoy, n=2, max_chars=3000),
          "modelos": modelos_macro(),
+         "evaluacion": evaluacion(),
          "vigia_carteras": list(CARTERAS_VIGIA),
          "logs": logs(hoy), "salud": salud(regs, hoy),
          "limites_duros": {"reglas": {"caida_maxima": CAIDA_LIMITE, "errores_seguidos": DIAS_ERROR,
