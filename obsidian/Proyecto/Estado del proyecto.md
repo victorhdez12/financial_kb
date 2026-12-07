@@ -36,7 +36,7 @@ fase_real: Fase 3 (modelos); fase de datos cerrada el 14-oct
 
 **Agentes de la fase:** Constructor · Investigador de relaciones · **Validador independiente** · **Reportero** (ver [[Proyecto/Agentes]]). Informe: [[Reports/Fase 3/Informe de resultados]].
 
-**▶ Retomar (7-dic):** segunda tanda de A1 hecha (15 valores); C1 compra SHY; M1 quieto; B1′ pasa a 55/30/15; E1 IRL 87 % (probable artefacto de la IP). Pendiente: arreglar la regla del cerrojo huérfano de `scripts/actualizar.sh` (la semanal del 6-dic y la diaria del 7-dic corrieron a la vez), comprobar que la semanal del 6-dic termina bien. Pendiente usuario: versión `*-paquete-2`. Ver Bitácora 7-dic.
+**▶ Retomar (7-dic):** segunda tanda de A1 hecha (15 valores); C1 compra SHY; M1 quieto; B1′ pasa a 55/30/15; E1 IRL 87 % (probable artefacto de la IP). Cerrojos con PID hechos. Pendiente: comprobar que la semanal del 6-dic termina bien; filtro por fecha de e1 en el paquete (2 tests). Pendiente usuario: versión `*-paquete-2`. Ver Bitácora 7-dic.
 
 **(anterior)** **▶ Retomar (5-dic):** token de larga duración creado (`~/financial_archive/config/claude.env`, chmod 600) y verificado (`claude -p` responde solo con el token, sin login). Siguiente: lun 7-dic segunda tanda de A1 (Mac encendido 15:45-16:15); revisar registros E1/E1b y B1/B1′ con cierre 30-nov. Pendientes usuario: plist D1, versión `*-paquete-2`.
 

@@ -55,13 +55,15 @@ esac
 LOCK="$LOGDIR/.actualizar.lock"
 # Lock huérfano (Mac apagado a la fuerza a mitad de una actualización: el trap no llega a borrarlo). Sin esto, nada
 # volvía a actualizarse y el paper/E1/INT-11 esperaban a una actualización que no existe. La semanal dura < 2 h.
-if [ -d "$LOCK" ] && [ -n "$(find "$LOCK" -maxdepth 0 -mmin +240 2>/dev/null)" ]; then
-  echo "$(date) lock de más de 4 h (huérfano): lo quito" >> "$LOG"; rmdir "$LOCK" 2>/dev/null
+# Huérfano = su dueño (PID en $LOCK/pid) ya no vive; sin pid (cerrojo antiguo), más de 4 h (scripts/lib_cerrojo.sh).
+source "$(dirname "$0")/lib_cerrojo.sh"
+if cerrojo_huerfano "$LOCK" 240; then
+  echo "$(date) lock huérfano (su proceso ya no existe): lo quito" >> "$LOG"; rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null
 fi
-if ! mkdir "$LOCK" 2>/dev/null; then
+if ! cerrojo_tomar "$LOCK"; then
   echo "$(date) ya hay una actualización en marcha; salgo" >> "$LOG"; exit 0
 fi
-trap 'rmdir "$LOCK"' EXIT
+trap 'cerrojo_soltar "$LOCK"' EXIT
 
 INICIO=$(date +%s)
 make "$OBJ" >> "$LOG" 2>&1   # >>: conserva el aviso del lock huérfano (el log es nuevo en cada corrida)

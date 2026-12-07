@@ -52,9 +52,10 @@ fi
 # Un solo ciclo A1 a la vez: launchd y la recuperación (scripts/recupera_gestores.sh, desde el arranque horario)
 # podrían coincidir y enviar órdenes dobles. Cerrojo huérfano (Mac apagado a mitad) de más de 90 min: se quita.
 GLOCK="$LOGDIR/.gestor_a1.lock"
-if [ -d "$GLOCK" ] && [ -n "$(find "$GLOCK" -maxdepth 0 -mmin +90 2>/dev/null)" ]; then rmdir "$GLOCK" 2>/dev/null; fi
-if ! mkdir "$GLOCK" 2>/dev/null; then echo "$(date) ya hay un ciclo A1 en marcha; salgo" >> "$LOG"; exit 0; fi
-trap 'rmdir "$GLOCK" 2>/dev/null' EXIT
+source "$(dirname "$0")/lib_cerrojo.sh"   # huérfano = su PID ya no vive (sin pid: > 90 min)
+if cerrojo_huerfano "$GLOCK" 90; then rm -f "$GLOCK/pid"; rmdir "$GLOCK" 2>/dev/null; fi
+if ! cerrojo_tomar "$GLOCK"; then echo "$(date) ya hay un ciclo A1 en marcha; salgo" >> "$LOG"; exit 0; fi
+trap 'cerrojo_soltar "$GLOCK"' EXIT
 # Esperar a tener red (hasta 10 min): el 25-nov M1 arrancó al despertar el Mac sin DNS y no registró.
 if [ "${FIN_SIN_ESPERA_RED:-0}" != 1 ]; then
   for _ in $(seq 1 60); do curl -sS -o /dev/null --max-time 5 https://paper-api.alpaca.markets/ 2>/dev/null && break; sleep 10; done
