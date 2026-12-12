@@ -41,7 +41,7 @@ def test_config_por_defecto_reproduce_v1_bit_a_bit(filas):
     assert int(e.regimen.sum()) == 1697
     gt = E.Generador(E.Config(modo="t")).ajustar(filas)
     assert float(np.nansum(gt.simular("P01", 2, horizonte=3, n_lotes=10, por_lote=50, semilla=4).rent)) == \
-        -153.52264336836217
+        pytest.approx(-147.59497636159574, rel=1e-12)  # signo de eigh fijado (12-dic)
     assert not E.Config().es_v2 and E.Config.v2().es_v2
 
 

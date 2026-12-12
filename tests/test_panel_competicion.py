@@ -35,7 +35,8 @@ def test_fila_teorica_sharpe_anualizado():
 
 
 def test_sin_registros_todo_sin_datos(tmp_path):
-    d = PC.recoger({}, con_alpaca=False, log_c1=tmp_path / "no", log_d1=tmp_path / "no2", espejo=[])
+    d = PC.recoger({}, con_alpaca=False, log_c1=tmp_path / "no", log_d1=tmp_path / "no2", log_m1=tmp_path / "no3",
+                   log_m1_sombra=tmp_path / "no4", log_a1=tmp_path / "no5", log_a1_sombra=tmp_path / "no6", espejo=[])
     assert all(v is None for v in d["teoricos"].values()) and all(v is None for v in d["cuentas"].values())
     h = PC.html_competicion(d)
     assert "Competición" in h and "habilidad de suerte" in h and h.count("sin datos") >= 8 * 8

@@ -25,7 +25,7 @@ def test_config_v2_reproduce_v2_bit_a_bit(filas):
         -95.36156658718585
     gt = E.Generador(E.Config.v2(modo="t")).ajustar(filas)
     assert float(np.nansum(gt.simular("P01", 2, horizonte=3, n_lotes=10, por_lote=50, semilla=4).rent)) == \
-        -122.43641674248751
+        pytest.approx(-130.64666704586296, rel=1e-12)  # signo de eigh fijado (12-dic)
     assert g.escala_resumen["curtosis"] == [0.32, -0.23, 0.0, 0.1, 0.12]
 
 

@@ -1156,6 +1156,10 @@ def _cov_ponderada(Y: np.ndarray, w: np.ndarray):
 def _chol_psd(c: np.ndarray) -> np.ndarray:
     c = (c + c.T) / 2
     v, U = np.linalg.eigh(c)
+    # Signo de cada autovector fijado (su componente de mayor |valor| > 0): eigh lo deja a elección del
+    # LAPACK, y el de macOS cambió con la versión 27 (12-dic-2026) → resultados distintos con la misma semilla.
+    k = np.abs(U).argmax(axis=0)
+    U = U * np.where(U[k, np.arange(U.shape[1])] < 0, -1.0, 1.0)
     return U @ np.diag(np.sqrt(np.clip(v, 1e-10, None)))
 
 
