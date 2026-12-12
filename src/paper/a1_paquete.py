@@ -160,7 +160,7 @@ def recoger(c: A.Cliente | None, hoy: dt.date | None = None, *, registro: list[d
         s, nombre = P.ultimo_signal()
     except Exception:  # noqa: BLE001
         s, nombre = None, None
-    m = _seguro(MP.modelos, s, nombre, base)
+    m = _seguro(MP.modelos, s, nombre, base, hoy)
     m = m if isinstance(m, dict) else {"error": "sin modelos"}
     x = S.entradas(s, S.e1_usa())
     fm = SA.filtro_macro(x)

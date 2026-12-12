@@ -46,8 +46,10 @@ def _jsonl(p: Path) -> list[dict]:
 
 
 # --------------------------------------------------------------------------- salidas de los modelos
-def e1_todos(ruta: Path = S.E1_VIVO) -> dict:
+def e1_todos(ruta: Path = S.E1_VIVO, hoy: dt.date | None = None) -> dict:
     filas = _jsonl(ruta)
+    if hoy is not None:  # solo lo ya registrado ese día (ensayos con fechas pasadas)
+        filas = [f for f in filas if str(f.get("registrado") or f.get("origen"))[:10] <= hoy.isoformat()]
     if not filas:
         return {"error": "sin registros de E1 todavía (primer origen 2026-11-30, ≈ 3-dic)"}
     ult = max(str(f.get("origen")) for f in filas)
@@ -102,7 +104,7 @@ def xbrl(ruta: Path | None = None, simbolos: list[str] | None = None) -> dict:
             "empresas": out}
 
 
-def modelos(s: dict | None, nombre_signal: str | None, base: dict) -> dict:
+def modelos(s: dict | None, nombre_signal: str | None, base: dict, hoy: dt.date | None = None) -> dict:
     s = s or {}
     asof = s.get("asof")
     reg = s.get("regime") or {}
@@ -115,7 +117,7 @@ def modelos(s: dict | None, nombre_signal: str | None, base: dict) -> dict:
                      else {"error": "sin liquidez en el signal"}),
         "ciclo_deuda": ({"fecha_publicacion": asof, "corto": s.get("debt_cycle"), "largo": s.get("long_cycle")}
                         if s.get("debt_cycle") else {"error": "sin ciclo de deuda en el signal"}),
-        "e1": e1_todos(),
+        "e1": e1_todos(hoy=hoy),
         "int11": int11(s),
         "diagnosticos": base.get("diagnosticos") if base.get("diagnosticos") else {"error": "sin diagnósticos esta semana"},
         "alertas": base.get("alertas") if base.get("alertas") else {"error": "sin alertas recientes"},
@@ -173,7 +175,7 @@ def recoger(c: A.Cliente | None, hoy: dt.date | None = None, *, registro: list[d
         s, nombre = P.ultimo_signal()
     except Exception:  # noqa: BLE001
         s, nombre = None, None
-    m = _seguro(modelos, s, nombre, base)
+    m = _seguro(modelos, s, nombre, base, hoy)
     previas = S.leer_registro() if sombra_previas is None else sombra_previas
     try:
         sombra, cierres = sombra_del_dia(c, hoy, s, previas, yahoo=yahoo)
