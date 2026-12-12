@@ -36,7 +36,9 @@ fase_real: Fase 3 (modelos); fase de datos cerrada el 14-oct
 
 **Agentes de la fase:** Constructor · Investigador de relaciones · **Validador independiente** · **Reportero** (ver [[Proyecto/Agentes]]). Informe: [[Reports/Fase 3/Informe de resultados]].
 
-**▶ Retomar (12-dic):** Mac apagado 8, 10 y 11-dic → sin decisiones de C1/M1/A1 esos días (el 9-dic se recuperaron solos). Semanal del 6-dic terminó bien (commit `7604c10`). Arreglado el filtro por fecha de `e1` en el paquete (`d3dccca`; en vivo sin cambios). Diaria del 12-dic en marcha. Tests bit a bit del modo t de INT-11 arreglados (signos de `eigh` cambiaron con macOS 27; Bitácora 12-dic 3-4). Pendiente usuario: versión `*-paquete-2`. Ver Bitácora 12-dic.
+**▶ Retomar (12-dic, noche):** **L1 (analista de liquidez global, bonos y oro) construido en la rama `l1-liquidez`** (worktree `.claude/worktrees/l1`, commit `6b51517`; 1856 tests OK; ensayo real correcto). Spec en la rama: `docs/factors/L1_liquidez_bonos_oro_spec.md`. **Decisión pendiente del usuario:** ¿Validador independiente antes de fusionar (recomendado: cambia los mandatos de C1/M1/A1 a c1-v3/m1-v2/a1-v2) o fusionar ya? Después: `touch research/paper/L1_ACTIVO` e instalar `scripts/launchd/com.financialkb.l1.plist`. Hasta entonces main sigue igual. Detalle en la Bitácora de la rama (12-dic, 6).
+
+**(anterior)** **▶ Retomar (12-dic):** Mac apagado 8, 10 y 11-dic → sin decisiones de C1/M1/A1 esos días (el 9-dic se recuperaron solos). Semanal del 6-dic terminó bien (commit `7604c10`). Arreglado el filtro por fecha de `e1` en el paquete (`d3dccca`; en vivo sin cambios). Diaria del 12-dic en marcha. Tests bit a bit del modo t de INT-11 arreglados (signos de `eigh` cambiaron con macOS 27; Bitácora 12-dic 3-4). Pendiente usuario: versión `*-paquete-2`. Ver Bitácora 12-dic.
 
 **(anterior)** **▶ Retomar (7-dic):** segunda tanda de A1 hecha (15 valores); C1 compra SHY; M1 quieto; B1′ pasa a 55/30/15; E1 IRL 87 % (probable artefacto de la IP). Cerrojos con PID hechos. Pendiente: comprobar que la semanal del 6-dic termina bien; filtro por fecha de e1 en el paquete (2 tests). Pendiente usuario: versión `*-paquete-2`. Ver Bitácora 7-dic.
 
