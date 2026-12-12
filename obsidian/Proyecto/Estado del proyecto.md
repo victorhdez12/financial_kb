@@ -36,7 +36,7 @@ fase_real: Fase 3 (modelos); fase de datos cerrada el 14-oct
 
 **Agentes de la fase:** Constructor · Investigador de relaciones · **Validador independiente** · **Reportero** (ver [[Proyecto/Agentes]]). Informe: [[Reports/Fase 3/Informe de resultados]].
 
-**▶ Retomar (12-dic):** Mac apagado 8, 10 y 11-dic → sin decisiones de C1/M1/A1 esos días (el 9-dic se recuperaron solos). Semanal del 6-dic terminó bien (commit `7604c10`). Arreglado el filtro por fecha de `e1` en el paquete (`d3dccca`; en vivo sin cambios). Diaria del 12-dic en marcha. Pendiente: `test_config_por_defecto_reproduce_v1_bit_a_bit` (INT-11 v2) falla con cifras exactas (−150,04 vs −153,52): repetir con la diaria terminada; si persiste, los datos nuevos movieron la referencia. Pendiente usuario: versión `*-paquete-2`. Ver Bitácora 12-dic.
+**▶ Retomar (12-dic):** Mac apagado 8, 10 y 11-dic → sin decisiones de C1/M1/A1 esos días (el 9-dic se recuperaron solos). Semanal del 6-dic terminó bien (commit `7604c10`). Arreglado el filtro por fecha de `e1` en el paquete (`d3dccca`; en vivo sin cambios). Diaria del 12-dic en marcha. Tests bit a bit del modo t de INT-11 arreglados (signos de `eigh` cambiaron con macOS 27; Bitácora 12-dic 3-4). Pendiente usuario: versión `*-paquete-2`. Ver Bitácora 12-dic.
 
 **(anterior)** **▶ Retomar (7-dic):** segunda tanda de A1 hecha (15 valores); C1 compra SHY; M1 quieto; B1′ pasa a 55/30/15; E1 IRL 87 % (probable artefacto de la IP). Cerrojos con PID hechos. Pendiente: comprobar que la semanal del 6-dic termina bien; filtro por fecha de e1 en el paquete (2 tests). Pendiente usuario: versión `*-paquete-2`. Ver Bitácora 7-dic.
 
